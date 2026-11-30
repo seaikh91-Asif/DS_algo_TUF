@@ -29,6 +29,24 @@ public class FindNthRoot {
         return low;
     }
 
+    static double nthRoot(int n, int m) {
+        double low = 1.0;
+        double high = m;
+        double eps = 1e-6;
+
+        while ((high - low) > eps) {
+            double mid = low + (high - low) / 2.0;
+            if (multiply(mid, n) < m) {
+                low = mid;
+            } else {
+                high = mid;
+            }
+        }
+
+
+        return low;
+    }
+
     public static void main(String[] args) {
         int n = 3;
         int m = 27;
